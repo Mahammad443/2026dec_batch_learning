@@ -1,3 +1,23 @@
+"This lambda function is triggered by an S3 event when a FLAG file is uploaded to the bucket. It performs the following steps:"
+"1. Reads the S3 event to get the bucket name and object key."
+"2. Validates that the bucket name matches the expected bucket."
+"3. Validates that the uploaded file is a FLAG file (API.flg)."
+"4. Reads the source configuration from S3."
+"5. Finds the configuration for the 'API' source."
+"6. Validates that the uploaded FLAG file matches the configured trigger file."
+"7. Calculates the business date (BD-1) based on the current date."
+"8. Archives the uploaded FLAG file to the configured archive folder."
+"9. Finds the configuration for the business day (BD-1) and retrieves the expected"
+" file count and configured files."
+"10. Builds the L0 folder prefix based on the business date."
+"11. Lists the received data files in the L0 folder."
+"12. Validates that the number of received data files matches the expected count."
+"13. Validates each received data file against the configured files.    "
+"14. If any validation fails, moves all received data files to the ERROR folder."
+"15. If all validations pass, checks the archive for duplicate data files and moves any duplicates to the REJECT folder."
+"16. Invokes the child lambda function for each valid data file to process it."
+"17. Returns a response indicating the status of the parent lambda execution, including counts of expected, received, valid, invalid, duplicate files, and the number of child lambda invocations."
+
 import boto3
 import json
 import os
